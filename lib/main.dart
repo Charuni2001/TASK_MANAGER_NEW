@@ -25,14 +25,18 @@ class MyApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => const LoginPage(),
-      // '/role': (context) => const RoleSelectionPage(),
 
-        '/profile': (context) => const ProfilePage(role: ''), // Placeholder role
-        '/home': (context) => const HomePage(role: '',name: 'Default Name', classOrSubject: 'Default Class',),
+        // '/role': (context) => const RoleSelectionPage(),
+        '/profile': (context) =>
+            const ProfilePage(role: ''), // Placeholder role
+        '/home': (context) => const HomePage(
+          role: '',
+          name: 'Default Name',
+          classOrSubject: 'Default Class',
+        ),
         '/add-task': (context) => const AddTaskPage(),
         '/task-details': (context) => const TaskDetailsPage(role: ''),
       },
-
     );
   }
 }

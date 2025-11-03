@@ -108,8 +108,10 @@ class _AddTaskPageState extends State<AddTaskPage> {
               decoration: InputDecoration(
                 labelText: 'Description',
                 hintText: 'Enter task description',
-                prefixIcon:
-                const Icon(Icons.description, color: Colors.deepPurple),
+                prefixIcon: const Icon(
+                  Icons.description,
+                  color: Colors.deepPurple,
+                ),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
@@ -131,12 +133,16 @@ class _AddTaskPageState extends State<AddTaskPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.deepPurple,
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 14),
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
                     textStyle: const TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.w600),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 OutlinedButton.icon(
@@ -149,7 +155,9 @@ class _AddTaskPageState extends State<AddTaskPage> {
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Colors.deepPurple, width: 2),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 14),
+                      horizontal: 24,
+                      vertical: 14,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
@@ -178,9 +186,13 @@ class _AddTaskPageState extends State<AddTaskPage> {
                     return Card(
                       margin: const EdgeInsets.symmetric(vertical: 8),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15)),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                       child: ListTile(
-                        leading: const Icon(Icons.task, color: Colors.deepPurple),
+                        leading: const Icon(
+                          Icons.task,
+                          color: Colors.deepPurple,
+                        ),
                         title: Text(task['title']!),
                         subtitle: Text(task['description']!),
                       ),

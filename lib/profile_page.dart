@@ -18,9 +18,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
   void _goToHome() {
     if (_nameController.text.isEmpty || _classSubjectController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fill all fields')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please fill all fields')));
       return;
     }
 
@@ -68,9 +68,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     radius: 45,
                     backgroundColor: Colors.deepPurple.shade100,
                     child: Icon(
-                      widget.role == 'Teacher'
-                          ? Icons.school
-                          : Icons.person,
+                      widget.role == 'Teacher' ? Icons.school : Icons.person,
                       size: 50,
                       color: Colors.deepPurple.shade700,
                     ),
@@ -128,26 +126,25 @@ class _ProfilePageState extends State<ProfilePage> {
                   _isLoading
                       ? const CircularProgressIndicator()
                       : SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.deepPurple,
-                        padding:
-                        const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.deepPurple,
+                              padding: const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                            ),
+                            onPressed: _goToHome,
+                            child: const Text(
+                              'Continue',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                      onPressed: _goToHome,
-                      child: const Text(
-                        'Continue',
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),

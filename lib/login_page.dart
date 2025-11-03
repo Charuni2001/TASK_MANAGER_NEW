@@ -35,21 +35,22 @@ class _LoginPageState extends State<LoginPage> {
         password: password,
       );
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login Successful!')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Login Successful!')));
 
       // Navigate to role selection page
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => RoleSelectionPage(
-          user: FirebaseAuth.instance.currentUser!,
-          uid: FirebaseAuth.instance.currentUser!.uid,
-          name: 'Student Name',
-          role: 'stuent',
-          classname: 'class A',
-          subject: 'Maths',
-        ),
+        MaterialPageRoute(
+          builder: (context) => RoleSelectionPage(
+            user: FirebaseAuth.instance.currentUser!,
+            uid: FirebaseAuth.instance.currentUser!.uid,
+            name: 'Student Name',
+            role: 'stuent',
+            classname: 'class A',
+            subject: 'Maths',
+          ),
         ),
       );
     } on FirebaseAuthException catch (e) {
@@ -59,9 +60,9 @@ class _LoginPageState extends State<LoginPage> {
       } else if (e.code == 'wrong-password') {
         message = 'Wrong password provided.';
       }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     } finally {
       setState(() => isLoading = false);
     }
@@ -121,22 +122,25 @@ class _LoginPageState extends State<LoginPage> {
                   isLoading
                       ? const CircularProgressIndicator()
                       : SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15),
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              backgroundColor: Colors.deepPurple,
+                            ),
+                            onPressed: loginUser,
+                            child: const Text(
+                              'Login',
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
                         ),
-                        backgroundColor: Colors.deepPurple,
-                      ),
-                      onPressed: loginUser,
-                      child: const Text(
-                        'Login',
-                        style: TextStyle(fontSize: 18, color: Colors.white),
-                      ),
-                    ),
-                  ),
                   const SizedBox(height: 12),
                   TextButton(
                     onPressed: () {},

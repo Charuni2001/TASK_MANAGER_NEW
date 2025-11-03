@@ -5,36 +5,32 @@ import 'package:flutter/material.dart';
 import 'profile_page.dart';
 
 class RoleSelectionPage extends StatelessWidget {
-    final User user;
-    final String uid;
-    final String name;
-    final String role;
-    final String classname;
-    final String subject;
+  final User user;
+  final String uid;
+  final String name;
+  final String role;
+  final String classname;
+  final String subject;
 
-    const RoleSelectionPage({
+  const RoleSelectionPage({
     Key? key,
 
-      required this.user,
-      required this.uid,
-      required this.name,
-      required this.role,
-      required this.classname,
-      required this.subject,
-  }):super(key:key);
-
-
+    required this.user,
+    required this.uid,
+    required this.name,
+    required this.role,
+    required this.classname,
+    required this.subject,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-
-  FirebaseFirestore.instance.collection(
-  'users').doc(user.uid).set({
-  'name':name,
-  'role':role,
-  'class':classname,
-  'subject':subject,
-  });
+    FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+      'name': name,
+      'role': role,
+      'class': classname,
+      'subject': subject,
+    });
     return Scaffold(
       backgroundColor: Colors.deepPurple.shade50,
       appBar: AppBar(
@@ -49,11 +45,7 @@ class RoleSelectionPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
-                Icons.school,
-                size: 100,
-                color: Colors.deepPurple,
-              ),
+              const Icon(Icons.school, size: 100, color: Colors.deepPurple),
               const SizedBox(height: 20),
               const Text(
                 'Choose Your Role',

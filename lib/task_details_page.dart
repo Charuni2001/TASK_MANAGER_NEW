@@ -48,18 +48,18 @@ class _TaskDetailsPageState extends State<TaskDetailsPage> {
     setState(() {
       tasks.removeAt(index);
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('🗑️ Task deleted')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('🗑️ Task deleted')));
   }
 
   void _markDone(int index) {
     setState(() {
       tasks[index]['done'] = true;
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('✅ Task marked as done')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('✅ Task marked as done')));
   }
 
   @override
@@ -86,9 +86,7 @@ class _TaskDetailsPageState extends State<TaskDetailsPage> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.vertical(
-                bottom: Radius.circular(25),
-              ),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(25)),
             ),
             child: Column(
               children: [
@@ -117,132 +115,133 @@ class _TaskDetailsPageState extends State<TaskDetailsPage> {
           Expanded(
             child: tasks.isEmpty
                 ? const Center(
-              child: Text(
-                'No tasks available',
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 18,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            )
-                : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: tasks.length,
-              itemBuilder: (context, index) {
-                final task = tasks[index];
-                final isDone = task['done'] as bool;
-                final deadline =
-                task['deadline'].toLocal().toString().split(' ')[0];
-
-                return Card(
-                  elevation: 5,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: isDone
-                          ? Colors.green.shade50
-                          : Colors.white,
-                      borderRadius: BorderRadius.circular(20),
+                    child: Text(
+                      'No tasks available',
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 18,
+                        fontStyle: FontStyle.italic,
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              isDone
-                                  ? Icons.check_circle
-                                  : Icons.pending_actions,
-                              color: isDone
-                                  ? Colors.green
-                                  : Colors.deepPurple,
-                              size: 26,
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                task['title'],
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDone
-                                      ? Colors.green.shade700
-                                      : Colors.deepPurple.shade700,
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: tasks.length,
+                    itemBuilder: (context, index) {
+                      final task = tasks[index];
+                      final isDone = task['done'] as bool;
+                      final deadline = task['deadline']
+                          .toLocal()
+                          .toString()
+                          .split(' ')[0];
+
+                      return Card(
+                        elevation: 5,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: isDone ? Colors.green.shade50 : Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(
+                                    isDone
+                                        ? Icons.check_circle
+                                        : Icons.pending_actions,
+                                    color: isDone
+                                        ? Colors.green
+                                        : Colors.deepPurple,
+                                    size: 26,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      task['title'],
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: isDone
+                                            ? Colors.green.shade700
+                                            : Colors.deepPurple.shade700,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                task['description'],
+                                style: const TextStyle(fontSize: 15),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'Deadline: $deadline',
+                                style: const TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 13,
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          task['description'],
-                          style: const TextStyle(fontSize: 15),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Deadline: $deadline',
-                          style: const TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                          ),
-                        ),
-                        const Divider(height: 20, thickness: 1),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: role == 'Teacher'
-                              ? Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: const Icon(
-                                    Icons.edit_calendar,
-                                    color: Colors.blue),
-                                tooltip: 'Edit Deadline',
-                                onPressed: () =>
-                                    _editDeadline(index),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.delete,
-                                    color: Colors.red),
-                                tooltip: 'Delete Task',
-                                onPressed: () =>
-                                    _deleteTask(index),
+                              const Divider(height: 20, thickness: 1),
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: role == 'Teacher'
+                                    ? Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            icon: const Icon(
+                                              Icons.edit_calendar,
+                                              color: Colors.blue,
+                                            ),
+                                            tooltip: 'Edit Deadline',
+                                            onPressed: () =>
+                                                _editDeadline(index),
+                                          ),
+                                          IconButton(
+                                            icon: const Icon(
+                                              Icons.delete,
+                                              color: Colors.red,
+                                            ),
+                                            tooltip: 'Delete Task',
+                                            onPressed: () => _deleteTask(index),
+                                          ),
+                                        ],
+                                      )
+                                    : isDone
+                                    ? const Text(
+                                        '✅ Completed',
+                                        style: TextStyle(
+                                          color: Colors.green,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      )
+                                    : ElevatedButton(
+                                        onPressed: () => _markDone(index),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.deepPurple,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              15,
+                                            ),
+                                          ),
+                                        ),
+                                        child: const Text('Mark Done'),
+                                      ),
                               ),
                             ],
-                          )
-                              : isDone
-                              ? const Text(
-                            '✅ Completed',
-                            style: TextStyle(
-                                color: Colors.green,
-                                fontWeight: FontWeight.bold),
-                          )
-                              : ElevatedButton(
-                            onPressed: () =>
-                                _markDone(index),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                              Colors.deepPurple,
-                              shape:
-                              RoundedRectangleBorder(
-                                borderRadius:
-                                BorderRadius.circular(15),
-                              ),
-                            ),
-                            child: const Text('Mark Done'),
                           ),
                         ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
         ],
       ),
@@ -250,17 +249,16 @@ class _TaskDetailsPageState extends State<TaskDetailsPage> {
       //Floating Add Button (for Teacher)
       floatingActionButton: role == 'Teacher'
           ? FloatingActionButton.extended(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => const AddTaskPage()),
-          );
-        },
-        icon: const Icon(Icons.add),
-        label: const Text('Add Task'),
-        backgroundColor: Colors.deepPurple,
-      )
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AddTaskPage()),
+                );
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Add Task'),
+              backgroundColor: Colors.deepPurple,
+            )
           : null,
     );
   }
